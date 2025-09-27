@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* ---- Light theme by default ---- */
+:root {
+  --bg: #f8fafc;
+  /* slate-50 */
+  --fg: #0f172a;
+  /* slate-900 */
+  --card: #ffffff;
+  /* white */
+  --muted: #475569;
+  /* slate-600 */
+  --border: #e5e7eb;
+  /* slate-200 */
+  --ring: #38bdf8;
+  /* sky-400 */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    /* dark navy */
+    --fg: #e5e7eb;
+    /* slate-200 */
+    --card: #0f172a;
+    /* slate-900 */
+    --muted: #94a3b8;
+    /* slate-400 */
+    --border: #1f2937;
+    /* gray-800 */
+    --ring: #22d3ee;
+    /* cyan-400 */
+  }
+}
+
+html,
+body {
+  height: 100%
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* subtle grid */
+.bg-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(2, 6, 23, 0.06) 1px, transparent 0),
+    linear-gradient(to bottom right, rgba(56, 189, 248, 0.05), rgba(217, 70, 239, 0.04));
+  background-size: 24px 24px, 100% 100%;
+}
+
+/* cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.06);
+}
+
+/* inputs */
+.input {
+  @apply w-full rounded-md border px-3 py-2 text-sm;
+  background: #fff;
+  color: #0f172a;
+  border-color: var(--border);
+}
+
+.input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 35%, transparent);
+  border-color: var(--ring);
+}
+
+/* buttons */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-white;
+  background: linear-gradient(to right, #0284c7, #7c3aed);
+  /* sky-600 → violet-600 */
+}
+
+.btn-primary:hover {
+  filter: brightness(1.07);
+}
+
+.btn-primary:disabled {
+  opacity: .6;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-md border px-3 py-1.5 text-sm;
+  border-color: var(--border);
+  background: #fff;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm;
+  color: var(--muted);
+}
+
+.btn-danger {
+  @apply rounded-md px-2 py-1 text-xs border border-red-400 text-red-600 bg-white;
+}
+
+/* utility */
+.text-muted {
+  color: var(--muted);
+}
